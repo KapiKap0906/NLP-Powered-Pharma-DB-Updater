@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        function updateFileName() {
+            const fileInput = document.getElementById("fileInput");
+            const fileNameDisplay = document.getElementById("fileName");
+        
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = "Selected file: " + fileInput.files[0].name;
+            } else {
+                fileNameDisplay.textContent = "Selected file: None";
+            }
+        }
+        </script>        
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML File Upload</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: linear-gradient(rgb(61, 5, 99), rgb(107, 19, 125));
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        img{
+            position: absolute;
+            opacity: 0.3;
+            z-index: -1;
+            height: 100%;
+            width: 100%;
+            margin: 0;
+
+        }
+
+        .container {
+            font-family: 'Merriweather', serif;
+            background-image: linear-gradient(#ae6a0a,#d7a777);
+            width: 600px;
+            height: 300px;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label.upload-label {
+            background-color: #050b43;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        label.upload-label:hover {
+            background-color: #0056b3;
+        }
+        button{
+            font-family: 'Merriweather', serif;
+            background-color: #050b43;
+            font-size: 15px;
+            color: #fff;
+            height: 40px;
+            width: 100px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: #0056b3;
+            font-size: 15px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <img src="/static/upload.jpg" alt="uploadpic">
+    <div class="container">
+        <h1>Upload Master Data change request form</h1>
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <br>
+            <label class="upload-label" for="fileInput">Choose a file</label>
+            <br>
+            <input type="file" id="fileInput" name="file" accept=".xml" required onchange="updateFileName()">
+            <br>
+            <br>
+            <span id="fileName">Selected file: None</span>
+            <br><br>
+            <a href = 'http://127.0.0.1:5000/status'><button type="submit">Upload</button> </a>
+        </form>
+    </div>
+</body>
+</html>

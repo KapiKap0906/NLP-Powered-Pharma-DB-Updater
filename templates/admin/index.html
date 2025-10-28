@@ -1,0 +1,27 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<br>
+<center>
+    <br><br><br>
+    <h1 style="font-size: 50px">
+        Welcome to Admin!
+    </h1><br><br><br><br>
+    <table border="4" cellpadding="20px" style="font-size: 30px">
+        <thead>
+            <th>Table Name</th>
+            <th>Data stored</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>User</td>
+                <td>User details enetered in the form</td>
+            </tr>
+            <tr>
+                <td>Changes</td>
+                <td>Changes mentioned in the summary section of the form</td>
+            </tr>
+        </tbody>
+    </table>
+</center>
+{% endblock body %}
